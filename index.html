@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infant Jesus E-Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Infant Jesus E-Learning</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#quiz" class="nav-link">Quiz</a></li>
+                <li><a href="#progress" class="nav-link">Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>Welcome to Infant Jesus E-Learning Platform</h1>
+            <p>Master web development with our interactive courses and quizzes</p>
+            <button class="btn-primary" onclick="showSection('courses')">Start Learning</button>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-book"></i>
+                <h3>5 Courses</h3>
+                <p>Comprehensive web development curriculum</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-question-circle"></i>
+                <h3>Interactive Quizzes</h3>
+                <p>Test your knowledge</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-trophy"></i>
+                <h3>Achievements</h3>
+                <p>Earn badges and track progress</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="section">
+        <h2>Available Courses</h2>
+        <div class="courses-grid">
+            <div class="course-card" data-course="html">
+                <div class="course-icon"><i class="fab fa-html5"></i></div>
+                <h3>HTML Basics</h3>
+                <p>Learn the foundation of web development</p>
+                <button class="btn-secondary" onclick="openCourse('html')">View Course</button>
+            </div>
+            <div class="course-card" data-course="css">
+                <div class="course-icon"><i class="fab fa-css3-alt"></i></div>
+                <h3>CSS Styling</h3>
+                <p>Master styling and layouts</p>
+                <button class="btn-secondary" onclick="openCourse('css')">View Course</button>
+            </div>
+            <div class="course-card" data-course="javascript">
+                <div class="course-icon"><i class="fab fa-js"></i></div>
+                <h3>JavaScript</h3>
+                <p>Add interactivity to websites</p>
+                <button class="btn-secondary" onclick="openCourse('javascript')">View Course</button>
+            </div>
+            <div class="course-card" data-course="responsive">
+                <div class="course-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Responsive Design</h3>
+                <p>Build mobile-friendly websites</p>
+                <button class="btn-secondary" onclick="openCourse('responsive')">View Course</button>
+            </div>
+            <div class="course-card" data-course="accessibility">
+                <div class="course-icon"><i class="fas fa-universal-access"></i></div>
+                <h3>Web Accessibility</h3>
+                <p>Create inclusive web experiences</p>
+                <button class="btn-secondary" onclick="openCourse('accessibility')">View Course</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="section">
+        <h2>Test Your Knowledge</h2>
+        <div class="quiz-selection">
+            <div class="quiz-card">
+                <i class="fab fa-html5"></i>
+                <h3>HTML Quiz</h3>
+                <button class="btn-primary" onclick="startQuiz('html')">Start Quiz</button>
+            </div>
+            <div class="quiz-card">
+                <i class="fab fa-css3-alt"></i>
+                <h3>CSS Quiz</h3>
+                <button class="btn-primary" onclick="startQuiz('css')">Start Quiz</button>
+            </div>
+            <div class="quiz-card">
+                <i class="fab fa-js"></i>
+                <h3>JavaScript Quiz</h3>
+                <button class="btn-primary" onclick="startQuiz('javascript')">Start Quiz</button>
+            </div>
+        </div>
+        <div id="quiz-container" class="quiz-container hidden"></div>
+    </section>
+
+    <section id="progress" class="section">
+        <h2>Your Progress</h2>
+        <div class="progress-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3 id="completed-courses">0</h3>
+                    <p>Courses Completed</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3 id="quizzes-taken">0</h3>
+                    <p>Quizzes Taken</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3 id="avg-score">0%</h3>
+                    <p>Average Score</p>
+                </div>
+            </div>
+            <div class="achievements">
+                <h3>Achievements</h3>
+                <div id="badges-container" class="badges-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="course-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="course-content"></div>
+            <button class="btn-primary" onclick="completeCourse()">Mark as Complete</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Infant Jesus E-Learning Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
